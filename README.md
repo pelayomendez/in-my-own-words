@@ -101,6 +101,8 @@ Or as a Claude Code plugin:
 
 skills.sh copies the skill so you can edit it in place — which is what you want here, since the profile is meant to grow. The plugin keeps it as a read-only bundle you subscribe to.
 
+**Not using a terminal?** Both of those install into Claude Code. The desktop and web apps load skills from your account, not from disk, so download [`in-my-own-words.skill`](https://pelayomendez.github.io/in-my-own-words/in-my-own-words.skill) and add it in Settings. Same skill, and the profile lives in the conversation rather than in `~/.in-my-own-words/` — which also means no `measure.py`, since there's no shell to run it in.
+
 ## Set up your profile
 
 A folder, a feed, or a few pieces pasted in. Published or not — a talk script and a long internal doc carry a voice as well as a blog post does. Three to five is the floor; below that you're documenting one piece, not a voice.
