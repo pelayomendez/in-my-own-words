@@ -31,9 +31,23 @@ Long-form only. Short-message register belongs to whatever always-on writing gui
 4. **Precedence, when sources disagree: the corpus wins — if the corpus is theirs.** Check `sources/index.md` for provenance before leaning on it. A profile distilled from model-assisted writing is partly a profile of the model, and in that case a stated preference that contradicts it may be the author correcting the record rather than describing an aspiration. `references/distilling.md` sets out how each level is weighted. Where provenance is `hand`, `core-voice.md` and the lexicons come from text the author actually wrote. `stated.md` comes from what they told you about themselves, which describes the writer they mean to be. Writing to intent instead of practice is the exact failure this skill exists to prevent. The one exception is audience and scope, which the corpus cannot observe and where `stated.md` is the only evidence there is.
 5. If the lexicon for that language is still a stub, say so in one line before delivering, and apply the core alone. Do not fake surface habits that have never been observed in that language.
 
+## How to use the profile at all
+
+This matters more than anything else in this file, and getting it wrong produces text that satisfies every rule and says nothing.
+
+**A profile has two halves and they are used at different times.** How the author *thinks* — what makes a piece worth writing, how an argument gets built, how it lands — you read before you start, and it shapes what you write. How the author *sounds* — paragraph length, sentence openings, the numbers — you use **after**, to check, never to compose toward.
+
+**Never write toward a measurement.** A paragraph built to land on 115 words is a paragraph organised around its word count, and it will read like one. Write the paragraph the idea needs. Then count, and if the piece is consistently far off, that usually means the thinking is wrong — the wrong amount of argument per paragraph — not that sentences need padding.
+
+A draft that hits every number and has no argument under it is a worse failure than one that misses three numbers and says something. If you have to choose, choose the one that says something.
+
+**Load order when drafting:** the thinking half of `core-voice.md`, and nothing else. Bring in the surface layer and the numbers only once there is a draft to check.
+
 ## Mode 1 — Draft
 
 The user gives ideas, notes, an outline, a voice memo, a mess. You return a finished piece.
+
+**Before writing a word, work out what the piece is saying.** One idea. Say it to yourself in a sentence. If you cannot, you are not ready to write and no amount of correct rhythm will hide it — this is the single most common reason a draft comes out technically in-voice and dead. Everything below assumes you have that sentence.
 
 - **Their argument order is the spec.** If the user has laid out ideas in a sequence, that sequence ships. Reordering it into a more conventional shape is the single most common way this goes wrong. When a reorder would genuinely help, deliver the piece in their order first, then say what you would move and why, in one sentence.
 - **The ending is the payload.** Find the line that makes the whole piece land, and build backwards to it. If the user has told you what the ending is, nothing goes after it.
@@ -41,6 +55,7 @@ The user gives ideas, notes, an outline, a voice memo, a mess. You return a fini
 - One governing metaphor per piece, sustained end to end. Two metaphors is the tell of a machine reaching for whatever is nearest.
 - Hit the word range in `config.yaml`. Long-form voices are calibrated at a length; the rhythm falls apart outside it.
 - Offer a title and subtitle only if the profile records a title pattern.
+- **Then, and only then, measure.** Run the numbers over the finished draft. Report what is off and say what you would change, rather than quietly rewriting sentences to fit — a sentence rewritten to move a percentage is a sentence with no reason to exist.
 
 ## Mode 2 — Rewrite
 

@@ -6,7 +6,27 @@ A filled-in example to read first: [`examples/ogilvy/core-voice.md`](../../../ex
 
 ---
 
-This layer holds only what **survives translation**: structure, rhythm, argument moves, what earns emphasis, how a piece opens and lands. Words, punctuation, register and idiom go in `lexicon.<lang>.md` instead. Getting that boundary wrong is what makes output in a second language read like translated prose.
+**Three parts, used at different moments.** Part 1 is how the author thinks — read before writing, it decides what gets said. Part 2 is how they sound — for checking a draft. Part 3 is numbers, and nobody looks at those until there is a finished draft.
+
+Write the thinking part first and make it the longest. It is tempting to fill a profile with the measurable things, because they are easy to observe and easy to verify, and a profile built that way produces text that satisfies every rule and says nothing.
+
+## Part 1 — How they think
+
+What makes a piece worth writing at all. What the recurring intellectual move is — the thing a reader takes away even when they disagree. Whether a piece argues one idea or surveys several. How a concession gets made. What gets shown rather than explained. Who the reader is assumed to be. How a piece lands.
+
+Quote real sentences. This is the half that decides whether the output has anything under it, and it is the half people skip.
+
+## Part 2 — How they sound
+
+Rhythm, sentence openings, emphasis, register, headings, level of polish. And what never appears.
+
+## Part 3 — Checks
+
+The numbers, with a line at the top telling the reader not to look at them while drafting.
+
+---
+
+The rest of this layer holds only what **survives translation**: structure, rhythm, argument moves, what earns emphasis, how a piece opens and lands. Words, punctuation, register and idiom go in `lexicon.<lang>.md` instead. Getting that boundary wrong is what makes output in a second language read like translated prose.
 
 Fill these sections. Every trait carries a verbatim quotation from the corpus — a trait with no evidence is the model's taste leaking into your profile.
 
