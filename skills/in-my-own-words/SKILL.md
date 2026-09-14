@@ -11,7 +11,16 @@ Long-form only. Short-message register belongs to whatever always-on writing gui
 
 ## Before anything
 
-1. Read `config.yaml` in this skill directory. It names the author, the publication, the languages and where the profile lives. If it is still the unedited template, run **Bootstrap** below instead of guessing.
+1. **Find the profile.** It lives in `~/.in-my-own-words/`, not in this skill directory — `npx skills update` replaces the skill and would take the profile with it, silently, leaving you writing from empty templates without noticing. Override with `$IN_MY_OWN_WORDS_HOME` if needed.
+
+   ```
+   ~/.in-my-own-words/
+     config.yaml
+     references/   core-voice.md · lexicon.<lang>.md · stated.md · metrics.json
+     sources/      index.md · raw/
+   ```
+
+   If that directory does not exist, or `config.yaml` still says `YOUR NAME`, run **Bootstrap** below rather than guessing. The files shipped inside this skill are empty templates and a worked example; never write a real profile into them.
 2. Work out the target language. For drafting and rewriting it is the language of the piece the user wants, taken from their request, not from the profile's primary language. For auditing there are two: the lexicon is chosen by the language of the **text under audit**, while the audit itself is written in the language the user is speaking to you in.
 3. Load `references/core-voice.md` (language-agnostic) **and** the lexicon for the target language. Both, always. The core carries the structure; the lexicon carries the surface. Load `references/stated.md` too if it isn't empty.
 4. **Precedence, when sources disagree: the corpus wins — if the corpus is theirs.** Check `sources/index.md` for provenance before leaning on it. A profile distilled from model-assisted writing is partly a profile of the model, and in that case a stated preference that contradicts it may be the author correcting the record rather than describing an aspiration. `references/distilling.md` sets out how each level is weighted. Where provenance is `hand`, `core-voice.md` and the lexicons come from text the author actually wrote. `stated.md` comes from what they told you about themselves, which describes the writer they mean to be. Writing to intent instead of practice is the exact failure this skill exists to prevent. The one exception is audience and scope, which the corpus cannot observe and where `stated.md` is the only evidence there is.
@@ -73,7 +82,7 @@ Traits go to the layer they belong to. Argument moves, paragraph rhythm, how sec
 
 ## Bootstrap (fresh fork)
 
-`config.yaml` still says `YOUR NAME`, or the profile files are still stubs. Do not ask the user to describe their own style — people describe the writer they want to be. Ask instead for three to five published pieces, an RSS feed, or a folder of drafts — and ask, for each, whether a model helped write it. Ask it plainly and early; it is not an awkward question in 2026, and skipping it is how a profile ends up describing a model. then run `references/distilling.md` from scratch to generate `core-voice.md` and the first lexicon. Fill `config.yaml` from what you learn and from a short conversation about scope and language. Show the profile before saving it.
+`config.yaml` still says `YOUR NAME`, or the profile files are still stubs. Do not ask the user to describe their own style — people describe the writer they want to be. Ask instead for three to five published pieces, an RSS feed, or a folder of drafts — and ask, for each, whether a model helped write it. Ask it plainly and early; it is not an awkward question in 2026, and skipping it is how a profile ends up describing a model. then run `references/distilling.md` from scratch to generate `core-voice.md` and the first lexicon. Create `~/.in-my-own-words/` and write the profile there, `config.yaml` included, filled from what you learn and from a short conversation about scope and language. Show it before saving. Tell the user where it went and that it is theirs — nothing is uploaded, and backing it up is copying one folder.
 
 Below three sources, say so: that is one article documented, not a voice. Offer to proceed anyway with the caveat recorded in `sources/index.md`.
 

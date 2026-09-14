@@ -131,9 +131,18 @@ That only fetches text. The extraction happens in conversation, deliberately: de
 
 Profiles accumulate. A new source adds, sharpens or contradicts — it never triggers a rewrite. When a source contradicts the profile, the skill asks whether your voice is evolving, whether the genre differs, or whether that piece is an outlier, rather than averaging the two into mush.
 
-## Privacy
+## Where your profile lives
 
-Your profile and your corpus are yours. They live in the installed copy on your machine and nothing is uploaded anywhere. If you fork this to version your own profile, make the fork private — a voice profile is a fairly complete recipe for impersonating you.
+```
+~/.in-my-own-words/
+  config.yaml
+  references/   core-voice.md · lexicon.<lang>.md · stated.md · metrics.json
+  sources/      index.md · raw/
+```
+
+Outside the skill, deliberately. `npx skills update` replaces the skill directory, and a profile living inside it would go with it — silently, leaving you writing from empty templates and wondering why the drafts drifted. A plain directory under `$HOME` survives updates, reinstalls and renames. Point `$IN_MY_OWN_WORDS_HOME` somewhere else if you prefer.
+
+Nothing is uploaded anywhere. Backing up your voice is copying one folder; if you version it, make the repo private — a voice profile is a fairly complete recipe for impersonating you.
 
 ## Working on this repo
 

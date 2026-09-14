@@ -21,7 +21,27 @@ import statistics
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-METRICS = HERE / "references" / "metrics.json"
+
+
+def profile_home() -> pathlib.Path:
+    """Where the author's profile lives.
+
+    Not inside the skill: `npx skills update` replaces that directory and
+    would take the profile with it, silently. A plain directory under $HOME
+    survives updates, reinstalls and renames, and is the same path for
+    everyone.
+    """
+    import os
+    env = os.environ.get("IN_MY_OWN_WORDS_HOME")
+    if env:
+        return pathlib.Path(env).expanduser()
+    home = pathlib.Path.home() / ".in-my-own-words"
+    if home.exists():
+        return home
+    return HERE          # fall back to the shipped templates
+
+
+METRICS = profile_home() / "references" / "metrics.json"
 
 DEFAULTS = {
     "language": "en",
