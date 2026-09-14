@@ -135,6 +135,10 @@ Profiles accumulate. A new source adds, sharpens or contradicts — it never tri
 
 ## Where your profile lives
 
+Depends on whether the thing running it has a filesystem.
+
+**Claude Code, or anything with a shell:**
+
 ```
 ~/.in-my-own-words/
   config.yaml
@@ -143,6 +147,13 @@ Profiles accumulate. A new source adds, sharpens or contradicts — it never tri
 ```
 
 Outside the skill, deliberately. `npx skills update` replaces the skill directory, and a profile living inside it would go with it — silently, leaving you writing from empty templates and wondering why the drafts drifted. A plain directory under `$HOME` survives updates, reinstalls and renames. Point `$IN_MY_OWN_WORDS_HOME` somewhere else if you prefer.
+
+**Claude desktop and web:** there's no disk to write to, so the profile has to live in context. Two places work, and the skill walks you through picking one at the end of bootstrap:
+
+- **A project.** Paste the profile into the project's instructions and write inside that project. Easiest to keep editing.
+- **A personal skill.** Save your own copy of this skill with your profile inside it. Then it's in every conversation without you thinking about it — at the cost of re-saving whenever the profile changes.
+
+Either way there's no shell, so `measure.py` doesn't run; the skill counts by hand against the numbers in your profile and tells you it did.
 
 Nothing is uploaded anywhere. Backing up your voice is copying one folder; if you version it, make the repo private — a voice profile is a fairly complete recipe for impersonating you.
 

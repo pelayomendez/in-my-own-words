@@ -11,7 +11,9 @@ Long-form only. Short-message register belongs to whatever always-on writing gui
 
 ## Before anything
 
-1. **Find the profile.** It lives in `~/.in-my-own-words/`, not in this skill directory — `npx skills update` replaces the skill and would take the profile with it, silently, leaving you writing from empty templates without noticing. Override with `$IN_MY_OWN_WORDS_HOME` if needed.
+1. **Find the profile.** Where it lives depends on where you are running, and the first thing to establish is whether you have a filesystem at all.
+
+   **With a filesystem** (Claude Code, or anything with a shell): `~/.in-my-own-words/`, never inside this skill — `npx skills update` replaces the skill directory and would take the profile with it, silently, leaving you writing from empty templates without noticing. Override with `$IN_MY_OWN_WORDS_HOME`.
 
    ```
    ~/.in-my-own-words/
@@ -20,7 +22,10 @@ Long-form only. Short-message register belongs to whatever always-on writing gui
      sources/      index.md · raw/
    ```
 
-   If that directory does not exist, or `config.yaml` still says `YOUR NAME`, run **Bootstrap** below rather than guessing. The files shipped inside this skill are empty templates and a worked example; never write a real profile into them.
+   **Without one** (Claude desktop and web apps): there is nowhere to write, so the profile has to be carried in context. Look, in order, for a profile in the project instructions, in this skill's own instructions if the user saved a personal copy with their profile baked in, in files they attached, and in what they have pasted into the conversation. Say which one you found.
+
+   If none of that turns anything up, or `config.yaml` still says `YOUR NAME`, run **Bootstrap** rather than guessing. The files shipped inside this skill are empty templates and a worked example; never write a real profile into them.
+
 2. Work out the target language. For drafting and rewriting it is the language of the piece the user wants, taken from their request, not from the profile's primary language. For auditing there are two: the lexicon is chosen by the language of the **text under audit**, while the audit itself is written in the language the user is speaking to you in.
 3. Load `references/core-voice.md` (language-agnostic) **and** the lexicon for the target language. Both, always. The core carries the structure; the lexicon carries the surface. Load `references/stated.md` too if it isn't empty.
 4. **Precedence, when sources disagree: the corpus wins — if the corpus is theirs.** Check `sources/index.md` for provenance before leaning on it. A profile distilled from model-assisted writing is partly a profile of the model, and in that case a stated preference that contradicts it may be the author correcting the record rather than describing an aspiration. `references/distilling.md` sets out how each level is weighted. Where provenance is `hand`, `core-voice.md` and the lexicons come from text the author actually wrote. `stated.md` comes from what they told you about themselves, which describes the writer they mean to be. Writing to intent instead of practice is the exact failure this skill exists to prevent. The one exception is audience and scope, which the corpus cannot observe and where `stated.md` is the only evidence there is.
@@ -50,7 +55,9 @@ The user hands you a draft — theirs, a colleague's, or something an AI produce
 
 The user wants to know where a text stops sounding like them. Do not rewrite it.
 
-**Run `scripts/measure.py <file>` first.** Half of what the rubric asks about is countable — paragraph length, one-sentence-paragraph share, how often a sentence opens on a conjunction, short-sentence bursts, forbidden phrases — and counting beats estimating in both directions: by eye you will flag a text that is fine and pass one that is a model's rhythm wearing the author's words. Paste its table into the audit and spend your judgement on what it cannot measure.
+**Run `scripts/measure.py <file>` first, if you have a shell.** Without one, count by hand against the numbers in `metrics.json` — measuring badly by eye is what the script exists to prevent, so do the arithmetic properly rather than estimating, and say that you counted by hand.
+
+When you do have a shell: Half of what the rubric asks about is countable — paragraph length, one-sentence-paragraph share, how often a sentence opens on a conjunction, short-sentence bursts, forbidden phrases — and counting beats estimating in both directions: by eye you will flag a text that is fine and pass one that is a model's rhythm wearing the author's words. Paste its table into the audit and spend your judgement on what it cannot measure.
 
 Then work through `references/audit-rubric.md`, judging against `references/core-voice.md` and the lexicon for the text's language — all three are already loaded from the steps above. Return a verdict per dimension with quoted evidence: the offending sentence, the trait it violates, and a one-line suggestion. End with the two or three fixes that would move the piece most. Quote, always — an audit without quotations is an opinion.
 
@@ -76,13 +83,25 @@ Triggered by "learn from this", "add this to my profile", "this one is very me",
 
 Follow `references/distilling.md`. In short: ingest the source, extract only traits that are **new or that contradict** what the profile already records, show the user the proposed diff before writing it, then update the profile files and append a row to `sources/index.md`. Never rewrite a profile file wholesale from a single new source — profiles accumulate, they do not get replaced.
 
+**Without a filesystem**, a refresh cannot edit anything in place. Apply the change, then re-emit the whole profile as one block and remind them to replace their saved copy — project instructions or personal skill, whichever they chose. A refresh they don't paste back is a refresh that didn't happen.
+
 After any refresh that adds `hand` sources, rebuild the baseline: `scripts/measure.py --baseline <sources>`. Never build it from assisted or unknown sources — a baseline measured off model-assisted writing measures the model.
 
 Traits go to the layer they belong to. Argument moves, paragraph rhythm, how sections open and close, what earns a metaphor → `core-voice.md`. Specific words, punctuation habits, register, idiom, the tics → the lexicon for that source's language.
 
 ## Bootstrap (fresh fork)
 
-`config.yaml` still says `YOUR NAME`, or the profile files are still stubs. Do not ask the user to describe their own style — people describe the writer they want to be. Ask instead for three to five published pieces, an RSS feed, or a folder of drafts — and ask, for each, whether a model helped write it. Ask it plainly and early; it is not an awkward question in 2026, and skipping it is how a profile ends up describing a model. then run `references/distilling.md` from scratch to generate `core-voice.md` and the first lexicon. Create `~/.in-my-own-words/` and write the profile there, `config.yaml` included, filled from what you learn and from a short conversation about scope and language. Show it before saving. Tell the user where it went and that it is theirs — nothing is uploaded, and backing it up is copying one folder.
+`config.yaml` still says `YOUR NAME`, or the profile files are still stubs. Do not ask the user to describe their own style — people describe the writer they want to be. Ask instead for three to five published pieces, an RSS feed, or a folder of drafts — and ask, for each, whether a model helped write it. Ask it plainly and early; it is not an awkward question in 2026, and skipping it is how a profile ends up describing a model. then run `references/distilling.md` from scratch to generate `core-voice.md` and the first lexicon. Show the profile before saving it anywhere. Then put it somewhere it will survive, and **say which**, because this is the step people lose.
+
+**If you have a filesystem:** create `~/.in-my-own-words/` and write it there, `config.yaml` included. Tell them where it went and that it's theirs — nothing is uploaded, and backing up their voice is copying one folder.
+
+**If you don't:** you cannot save it, and a profile that dies with the conversation is worse than no profile, because they'll think they have one. Output it as a single block they can copy, and hand them the choice in two lines:
+
+> **A project.** Paste it into the project's instructions and write inside that project. Best if you want to keep editing it.
+>
+> **A personal skill.** Save it as your own copy of this skill with the profile inside. Best if you want it in every conversation without thinking about it — but updating it means saving it again.
+
+Do not end the bootstrap without them having done one of the two. Offer to format it for whichever they pick.
 
 Below three sources, say so: that is one article documented, not a voice. Offer to proceed anyway with the caveat recorded in `sources/index.md`.
 
