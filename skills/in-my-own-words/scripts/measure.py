@@ -3,6 +3,8 @@
 
     measure.py draft.md                    compare a draft to the baseline
     measure.py --baseline sources/raw/*.md  build the baseline from a corpus
+    measure.py draft.md --bank bank.md     also flag phrases copied from the
+                                           passages it was written next to
 
 Half of what makes prose sound like someone is countable: how long the
 paragraphs run, how often a sentence opens on a conjunction, how many
@@ -110,6 +112,17 @@ def measure(text: str, cfg: dict) -> dict:
             runs += 1
     total = sum(sw)
 
+    # one-sentence paragraphs stacked three or more deep: pseudo-verse
+    stacks, run = 0, 0
+    for p in paras:
+        run = run + 1 if len(sentences(p)) == 1 else 0
+        if run == 3:
+            stacks += 1
+
+    # paragraphs that close on a short sentence: the punchline button
+    multi = [sentences(p) for p in paras if len(sentences(p)) > 1]
+    buttons = sum(1 for ss in multi if words(ss[-1]) <= b["max_sentence_words"])
+
     hits = []
     low = body.lower()
     for phrase in cfg.get("forbidden", []):
@@ -129,6 +142,8 @@ def measure(text: str, cfg: dict) -> dict:
         "long_sentence_pct": round(100 * sum(1 for n in sw if n >= 25) / len(sw), 1),
         "opener_pct": round(100 * len(opened) / len(sents), 1),
         "bursts_per_1000w": round(1000 * runs / total, 1) if total else 0,
+        "stacked_one_liners_per_1000w": round(1000 * stacks / total, 1) if total else 0,
+        "short_closing_sentence_pct": round(100 * buttons / len(multi), 1) if multi else 0,
         "_openers": [s[:58] for s in opened],
         "_forbidden": hits,
     }
@@ -144,6 +159,10 @@ COMPARED = [
     ("short_sentence_pct", "sentences of 5 words or fewer %", "short_sentence_pct"),
     ("opener_pct", "sentences opening on a conjunction %", "opener_pct"),
     ("bursts_per_1000w", "short-sentence bursts per 1000 words", "bursts_per_1000w"),
+    ("stacked_one_liners_per_1000w", "3+ one-sentence paragraphs in a row /1000w",
+     "stacked_one_liners_per_1000w"),
+    ("short_closing_sentence_pct", "paragraphs closing on a short sentence %",
+     "short_closing_sentence_pct"),
 ]
 
 
@@ -190,6 +209,42 @@ def report(m: dict, cfg: dict) -> int:
     return 1 if off else 0
 
 
+def tokens(text: str):
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    return re.findall(r"[\wÁÉÍÓÚÑÜáéíóúñü'’]+", text.lower())
+
+
+def copied_runs(text: str, bank_files, n: int):
+    """Runs of n or more consecutive words the draft shares with the bank."""
+    bank = set()
+    for f in bank_files:
+        t = tokens(pathlib.Path(f).read_text(encoding="utf-8", errors="replace"))
+        bank.update(tuple(t[i:i + n]) for i in range(len(t) - n + 1))
+    t = tokens(text)
+    hit = [tuple(t[i:i + n]) in bank for i in range(len(t) - n + 1)]
+    runs, i = [], 0
+    while i < len(hit):
+        if hit[i]:
+            j = i
+            while j + 1 < len(hit) and hit[j + 1]:
+                j += 1
+            runs.append(" ".join(t[i:j + n]))
+            i = j + 1
+        else:
+            i += 1
+    return runs
+
+
+def report_copied(runs, n: int) -> None:
+    if not runs:
+        print(f"\n  No run of {n}+ words shared with the passage bank.")
+        return
+    print(f"\n  Copied from the passage bank ({len(runs)} run(s) of {n}+ words):")
+    for r in runs:
+        print(f"    « {r} »")
+    print("  The passages are for rhythm, not content. Rewrite these in new words.")
+
+
 def build(paths, cfg) -> dict:
     texts, n = [], 0
     for p in paths:
@@ -211,7 +266,8 @@ def build(paths, cfg) -> dict:
         "targets": {k: m[k] for k in (
             "paragraph_words_median", "single_sentence_paragraph_pct",
             "sentence_words_median", "short_sentence_pct",
-            "long_sentence_pct", "opener_pct", "bursts_per_1000w")},
+            "long_sentence_pct", "opener_pct", "bursts_per_1000w",
+            "stacked_one_liners_per_1000w", "short_closing_sentence_pct")},
     }
 
 
@@ -220,6 +276,10 @@ def main() -> int:
     ap.add_argument("files", nargs="+")
     ap.add_argument("--baseline", action="store_true",
                     help="build references/metrics.json from these files instead of comparing")
+    ap.add_argument("--bank", nargs="+", metavar="FILE",
+                    help="flag runs of words copied from these passages (passages.py --out)")
+    ap.add_argument("--min-run", type=int, default=6,
+                    help="shortest shared run of words that counts as copied (default 6)")
     a = ap.parse_args()
 
     cfg = dict(DEFAULTS)
@@ -231,15 +291,21 @@ def main() -> int:
         METRICS.parent.mkdir(parents=True, exist_ok=True)
         METRICS.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
         print(json.dumps(out["targets"], indent=2, ensure_ascii=False))
-        print(f"\n  Written to {METRICS.relative_to(HERE)}")
+        print(f"\n  Written to {METRICS}")
         print("  Build it only from sources whose provenance is `hand`.\n")
         return 0
 
-    if "targets" not in cfg:
-        sys.exit("No baseline yet. Run with --baseline over your hand-written corpus first.")
     text = "\n\n".join(pathlib.Path(f).read_text(encoding="utf-8", errors="replace")
                        for f in a.files)
-    return report(measure(text, cfg), cfg)
+    copied = []
+    if a.bank:
+        copied = copied_runs(text, a.bank, a.min_run)
+        report_copied(copied, a.min_run)
+        if "targets" not in cfg:
+            return 1 if copied else 0
+    if "targets" not in cfg:
+        sys.exit("No baseline yet. Run with --baseline over your hand-written corpus first.")
+    return max(report(measure(text, cfg), cfg), 1 if copied else 0)
 
 
 if __name__ == "__main__":

@@ -4,9 +4,11 @@ What has been read into the profile, and what each source taught it. A later ses
 
 **Empty.** Nothing has been ingested yet. An example of a filled-in index: [`examples/ogilvy/sources-index.md`](../../../examples/ogilvy/sources-index.md).
 
-| Date | Title | Lang | Provenance | Source | What the profile learned |
-|---|---|---|---|---|---|
-|  |  |  |  |  |  |
+| Date | Title | Lang | Genre | Provenance | Source | What the profile learned |
+|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |
+
+Genre is the format of the piece in one lower-case word you reuse — `essay`, `newsletter`, `linkedin`, `talk`, `blog`. The passage bank picks by it, so keep the labels consistent. Source names the file in `raw/`.
 
 Provenance is `hand`, `assisted`, `drafted` or `unknown` — see `config.yaml`. Fill it in at ingest time, not later: it decides how much of the source counts as evidence, and nobody remembers a year afterwards.
 

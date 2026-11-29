@@ -34,6 +34,12 @@ topic_register:
   # Vocabulary only. The trade press of his field, not a writer he admired.
   advertising: https://adage.com
 
+passages:
+  # His own passages, picked by genre. This example ships no raw/ texts, so
+  # the bank is empty here; a real profile draws from sources/raw/.
+  count: 4
+  min_provenance: hand
+
 targets:
   words: [700, 2500]
   offer_title: true          # declarative headings that state the finding

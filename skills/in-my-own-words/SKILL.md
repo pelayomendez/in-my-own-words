@@ -41,7 +41,7 @@ This matters more than anything else in this file, and getting it wrong produces
 
 A draft that hits every number and has no argument under it is a worse failure than one that misses three numbers and says something. If you have to choose, choose the one that says something.
 
-**Load order when drafting:** the thinking half of `core-voice.md`, and nothing else. Bring in the surface layer and the numbers only once there is a draft to check.
+**Load order when drafting:** the thinking half of `core-voice.md` and the passage bank, and nothing else. Bring in the surface layer and the numbers only once there is a draft to check.
 
 ## Topic register
 
@@ -55,12 +55,32 @@ The profile says how the author writes. It says nothing about the vocabulary of 
 
 When one applies, read it after you have the piece's one sentence and before you write.
 
+## Passage bank
+
+A description of a voice, used alone, turns into caricature: the model shows the author's traits more often than the author does. So when drafting or rewriting, write next to a few of the author's own passages. They are the main signal; `core-voice.md` is the check.
+
+- **Pick by genre, not topic.** Take `passages.count` passages (default 4) from `sources/raw/`, from the genre or format closest to the piece — a launch post sits next to their short posts, not their essays on the same subject. Matching by topic makes it worse. With a shell, `scripts/passages.py --genre <closest>,<next> --lang <lang> --out <bank>` does the picking from the genre column of `sources/index.md`. Without one, pick by hand the same way.
+- **`hand` only.** If no `hand` source exists in a usable genre, use `assisted` ones and say so in the handoff: those passages partly show the model. Never `drafted` or `unknown`.
+- **No genre match, say so.** Tell the user the profile has nothing in this genre and ask for two or three past examples of it, rather than filling the gap with the nearest genre's habits or a stock template.
+- **Rhythm and moves, never content.** Read them for how paragraphs run, where the short sentences fall, how a turn is made. Take no sentence, phrase, example or argument. After drafting, run the copied-phrase check: `scripts/measure.py <draft> --bank <bank>` flags any run of six or more words shared with the passages. Without a shell, compare by eye and say you did. Rewrite every hit.
+
+**Anti-tell pass.** After the copied-phrase check, look for the moves models overuse — and judge each against how often the author does it in the bank and the baseline, not as a ban. Count, then compare:
+
+- one-line paragraphs stacked into pseudo-verse, and paragraphs that each close on a short punchline (`measure.py` counts both);
+- the contrast frame — "it's not X, it's Y", «no es X, es Y», «no se trata de X, sino de Y» — including the version split across two sentences;
+- lists of three, in clauses or in adjectives;
+- the colon that sets up a reveal;
+- sentences that announce what the piece is about to say.
+
+Each language has its own forms of these; look for the ones in the target language, and for any the lexicon lists under anti-tells. One more than the author's rate is worth a look; two more is a pattern. Fix it in the author's terms, from the bank, not by swapping in another stock move.
+
 ## Mode 1 — Draft
 
 The user gives ideas, notes, an outline, a voice memo, a mess. You return a finished piece.
 
 **Before writing a word, work out what the piece is saying.** One idea. Say it to yourself in a sentence. If you cannot, you are not ready to write and no amount of correct rhythm will hide it — this is the single most common reason a draft comes out technically in-voice and dead. Everything below assumes you have that sentence.
 
+- Once you have that sentence, load the passage bank for the piece's genre and write next to it.
 - **Their argument order is the spec.** If the user has laid out ideas in a sequence, that sequence ships. Reordering it into a more conventional shape is the single most common way this goes wrong. When a reorder would genuinely help, deliver the piece in their order first, then say what you would move and why, in one sentence.
 - **The ending is the payload.** Find the line that makes the whole piece land, and build backwards to it. If the user has told you what the ending is, nothing goes after it.
 - Never invent a fact, a statistic, a source, an anecdote or a quotation. If the shape of the piece needs one, leave `[dato: …]` and name it in the handoff.
@@ -75,6 +95,7 @@ The user hands you a draft — theirs, a colleague's, or something an AI produce
 
 - Change the prose, not the argument. Same claims, same order, same evidence.
 - If a topic register applies, use it to correct the draft's terms, not its prose.
+- Load the passage bank for the draft's genre, and run the copied-phrase check and anti-tell pass on the result.
 - Preserve anything already in voice. A rewrite that touches every sentence is a rewrite that ignored the draft.
 - Watch for the specific failure of AI-generated Spanish and English drafts: staccato one-line paragraphs stacked into pseudo-verse. Most authors do not write that way; they write short paragraphs with occasional isolated lines used as punctuation. Check the profile's paragraph-length distribution and match it.
 - Deliver the piece, then three to five bullets naming what you changed and why — tied to named profile traits, not to taste.

@@ -51,6 +51,29 @@ The baseline comes from your own corpus — `measure.py --baseline` builds it �
 
 This catches the failure that judgement misses in both directions: a text that reads fine but has drifted, and a text that reads odd but is well within your range. It also catches over-correction, which is what happens when an AI turns one of your habits into a tic — the first draft of an essay written against this profile opened 17% of its sentences with a conjunction. The real rate is 5.9%.
 
+## It writes next to your own passages
+
+A description of your style is not enough on its own. Told "dense paragraphs, bursts of three short sentences", a model overshoots: it shows your habits more often than you do, and the result reads like an impression of you.
+
+So when it drafts or rewrites, it pulls three to five passages you wrote yourself from `sources/raw/`, from the genre closest to the piece (posts for a post, essays for an essay) and writes next to them, for rhythm and moves, not content. Only sources you wrote by hand are used; model-assisted ones only with a warning. If you have nothing in that genre, it says so and asks for an example instead of borrowing another genre's habits.
+
+Then it checks its own work: `measure.py --bank` flags any run of six or more words copied from those passages, and a short anti-tell pass looks for stacked one-liners, "not X, it's Y" splits and lists of three, each compared against how often *you* do it, never banned outright.
+
+```bash
+./skills/in-my-own-words/scripts/passages.py --genre linkedin --out bank.md
+./skills/in-my-own-words/scripts/measure.py draft.md --bank bank.md
+```
+
+## The words of the field, not someone else's voice
+
+Your profile knows how you write, not the vocabulary of whatever today's piece is about. Name a reference with a lot of text on the subject (a wiki, a trade publication, a practitioner's blog) and it uses that for the field's terms only: what things are called, which jargon is standard and which is hype. Structure, rhythm and stance stay yours, and when the two disagree, your profile wins.
+
+```
+rewrite this in my voice, with the vocabulary of simonwillison.net
+```
+
+Or keep one per subject under `topic_register` in `config.yaml`. It never enters the profile, for the same reason admired writers stay out: it describes a field, not you.
+
 ## The part nobody else does
 
 The grill puts what you *say* about your writing next to what you *do*, and shows you the gap:
