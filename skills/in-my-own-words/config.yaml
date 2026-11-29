@@ -56,6 +56,14 @@ topic_register: {}
 #   ai-engineering: https://simonwillison.net
 #   parenting-es: https://enfamilia.aeped.es
 
+# A few of your own passages, shown next to every draft and rewrite for
+# rhythm, never content. Picked by genre from sources/index.md; `hand`
+# sources only, falling back to `assisted` with a warning. See "Passage
+# bank" in SKILL.md.
+passages:
+  count: 4
+  min_provenance: hand
+
 targets:
   words: [800, 1500]
   offer_title: false

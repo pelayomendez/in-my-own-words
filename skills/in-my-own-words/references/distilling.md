@@ -66,7 +66,7 @@ For each trait, decide:
 - **Confirms** → add the new quotation only if it is a better example than what is there. Do not pile up evidence for settled traits.
 - **Contradicts** → this is the interesting case. Do not average the two. Ask whether the voice is evolving (newer source wins, note the shift and the date), whether the genre differs (record both, scoped by genre), or whether one piece is an outlier (leave the profile alone, note the exception).
 
-Then append a row to `sources/index.md`: date, title, language, link, and what the profile learned from it. That row is how a future session knows what has already been read.
+Then append a row to `sources/index.md`: date, title, language, genre, provenance, the file in `raw/`, and what the profile learned from it. That row is how a future session knows what has already been read.
 
 ## Bootstrapping from nothing
 
