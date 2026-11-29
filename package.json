@@ -1,6 +1,6 @@
 {
   "name": "in-my-own-words",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A forkable agent skill that drafts, rewrites and audits long-form prose in the configured author's voice, from a profile distilled from their published work.",
   "repository": {
