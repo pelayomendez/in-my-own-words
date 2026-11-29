@@ -48,6 +48,14 @@ scope:
     - commit messages
     - short operational email
 
+# Optional. A reference per subject the author writes about, used for the
+# field's vocabulary only — never for voice, structure or rhythm. A wiki, a
+# trade publication or a practitioner's blog with a lot of text on the topic.
+# Can also be named per piece in the request. See "Topic register" in SKILL.md.
+topic_register: {}
+#   ai-engineering: https://simonwillison.net
+#   parenting-es: https://enfamilia.aeped.es
+
 targets:
   words: [800, 1500]
   offer_title: false

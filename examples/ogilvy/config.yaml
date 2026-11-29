@@ -30,6 +30,10 @@ scope:
     - personal correspondence
     - anything requiring hedged, consensus-seeking language
 
+topic_register:
+  # Vocabulary only. The trade press of his field, not a writer he admired.
+  advertising: https://adage.com
+
 targets:
   words: [700, 2500]
   offer_title: true          # declarative headings that state the finding

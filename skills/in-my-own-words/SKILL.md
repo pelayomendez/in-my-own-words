@@ -43,6 +43,18 @@ A draft that hits every number and has no argument under it is a worse failure t
 
 **Load order when drafting:** the thinking half of `core-voice.md`, and nothing else. Bring in the surface layer and the numbers only once there is a draft to check.
 
+## Topic register
+
+The profile says how the author writes. It says nothing about the vocabulary of the subject in front of you, and a voice applied to an unfamiliar field reaches for generic words. A **topic register** fixes that: a named reference with a lot of text on the same subject — a wiki, a trade publication, a practitioner's blog — that shows which terms the field uses and how precisely it uses them.
+
+- **It comes from the user.** Named in the request ("use the vocabulary of X") or listed per topic under `topic_register` in `config.yaml`. Never pick one yourself; offer one if the piece needs it.
+- **It sets terms, nothing else.** What things are called, which jargon is standard and which is hype, how a practitioner would say it. It never sets structure, rhythm, metaphor, openings, endings or stance. Those belong to the profile, and when the two disagree the profile wins.
+- **Read it, don't copy it.** No sentence, no phrase longer than a term and no argument comes across. If you can't reach it, say so and work from what you know of it, flagged.
+- **It never enters the profile.** A topic register goes into no profile file — not `core-voice.md`, not a lexicon, not `stated.md` — for the same reason admired writers stay out (`references/grill.md`). It describes a field, not the author.
+- In the handoff, name the register you used and two or three terms it changed.
+
+When one applies, read it after you have the piece's one sentence and before you write.
+
 ## Mode 1 — Draft
 
 The user gives ideas, notes, an outline, a voice memo, a mess. You return a finished piece.
@@ -62,6 +74,7 @@ The user gives ideas, notes, an outline, a voice memo, a mess. You return a fini
 The user hands you a draft — theirs, a colleague's, or something an AI produced — and wants it in their voice.
 
 - Change the prose, not the argument. Same claims, same order, same evidence.
+- If a topic register applies, use it to correct the draft's terms, not its prose.
 - Preserve anything already in voice. A rewrite that touches every sentence is a rewrite that ignored the draft.
 - Watch for the specific failure of AI-generated Spanish and English drafts: staccato one-line paragraphs stacked into pseudo-verse. Most authors do not write that way; they write short paragraphs with occasional isolated lines used as punctuation. Check the profile's paragraph-length distribution and match it.
 - Deliver the piece, then three to five bullets naming what you changed and why — tied to named profile traits, not to taste.
