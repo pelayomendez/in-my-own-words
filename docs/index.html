@@ -259,7 +259,7 @@
       <p style="font-size:15px;line-height:1.65">You said you <strong>keep things short</strong>.<br><span style="color:var(--ink-2)">Your last five pieces average 1,400 words. The shortest is 1,100.</span></p>
       <p style="font-size:15px;line-height:1.65">You said you <strong>always cut adverbs</strong> in the final pass.<br><span style="color:var(--ink-2)">There are 31 in the corpus. Nine of them are in the piece you named as your best.</span></p>
       <p style="font-size:15px;line-height:1.65">You picked the version <strong>without the conjunction opening</strong> six times out of eight.<br><span style="color:var(--ink-2)">You start 40% of your paragraphs with "And" or "But".</span></p>
-      <p style="font-size:13.5px;color:var(--ink-2);margin-top:22px;border-top:1px solid var(--line);padding-top:18px">Almost everyone finds at least one. Nothing else you can install will tell you you're wrong about your own writing — and bring the receipts.</p>
+      <p style="font-size:13.5px;color:var(--ink-2);margin-top:22px;border-top:1px solid var(--line);padding-top:18px">Almost everyone finds at least one. Most voice tools add up what you tell them and what you've written. This one sets them against each other — and brings the receipts.</p>
     </div>
   </div>
 </div></section>
@@ -283,6 +283,16 @@
     <div class="card"><span class="k">Passages</span><h3>Shown, not only described</h3><p>Posts for a post, essays for an essay. Only writing you did by hand. If you have nothing in that genre it says so and asks for an example, instead of borrowing another genre's habits.</p></div>
     <div class="card"><span class="k">No copying</span><h3>It checks its own work</h3><p>Any run of six or more words taken from those passages gets flagged. Stacked one-liners, "not X, it's Y" and lists of three are compared against how often you use them, never banned outright.</p></div>
     <div class="card"><span class="k">Field words</span><h3>The vocabulary of the topic</h3><p>Name a reference on the subject, a wiki or a trade publication, and it borrows that field's terms only. Structure, rhythm and stance stay yours, and it never enters your profile.</p></div>
+  </div>
+</div></section>
+
+<section id="provenance"><div class="wrap">
+  <h2>It asks who actually wrote it</h2>
+  <p class="lede">Every voice tool assumes your published work is yours. If a model helped you write some of it, a profile built from those pieces learns the model's habits and files them under your name. So each source carries a label, and the label decides what gets trusted.</p>
+  <div class="cards">
+    <div class="card"><span class="k">hand</span><h3>You wrote it</h3><p>Trusted for everything: structure, rhythm, words. The only kind that builds your measured baseline and feeds the passages it writes next to.</p></div>
+    <div class="card"><span class="k">assisted</span><h3>Your argument, a model's sentences</h3><p>The structure is still yours, so that half of the profile survives. The words aren't trusted, the rhythm only where your hand-written pieces agree, and none of it enters your baseline.</p></div>
+    <div class="card"><span class="k">drafted</span><h3>A model wrote it</h3><p>No evidence of your habits, only of what you were willing to sign. A phrase that shows up only in model-touched pieces, and that you reject when asked, goes on your list of things you never write.</p></div>
   </div>
 </div></section>
 
@@ -356,6 +366,10 @@
     <span class="p">&gt;</span><span id="cmd-plugin">/plugin marketplace add pelayomendez/in-my-own-words</span>
     <button class="copy" data-src="cmd-plugin">Copy</button>
   </div>
+  <div class="cmd" style="margin:-16px 0 26px">
+    <span class="p">&gt;</span><span id="cmd-plugin2">/plugin install in-my-own-words@pelayomendez</span>
+    <button class="copy" data-src="cmd-plugin2">Copy</button>
+  </div>
 
   <h3 style="font-size:16px;margin:0 0 10px">Not in a terminal?</h3>
   <p class="note" style="margin:0 0 14px">The command line installs into Claude Code. For the Claude desktop and web apps, skills live in your account instead — download this and add it in Settings.</p>
@@ -384,7 +398,7 @@
 <section style="border-bottom:0"><div class="wrap">
   <div class="final">
     <h2>Stop describing your voice. <em class="hl">Show it the receipts.</em></h2>
-    <p>Free, open source, and nothing leaves your machine. Your profile is one folder in your home directory — back it up by copying it, and if you put it in a repo, make it private. A voice profile is a fairly complete recipe for impersonating you.</p>
+    <p>Not a humanizer and not a way past AI detectors: it keeps a draft yours, it doesn't hide that a model was involved. Free, open source, and nothing leaves your machine. Your profile is one folder in your home directory — back it up by copying it, and if you put it in a repo, make it private. A voice profile is a fairly complete recipe for impersonating you.</p>
     <a class="btn" style="background:var(--paper);color:var(--ink);border-color:var(--paper)" href="https://github.com/pelayomendez/in-my-own-words">View on GitHub</a>
     <div class="cmd"><span class="p">$</span><span id="cmd-final">npx skills@latest add pelayomendez/in-my-own-words -g</span><button class="copy" data-src="cmd-final">Copy</button></div>
   </div>
@@ -392,6 +406,7 @@
     <span>MIT</span><span>·</span>
     <a href="https://github.com/pelayomendez/in-my-own-words">Source</a><span>·</span>
     <a href="https://github.com/pelayomendez/in-my-own-words/issues">Issues</a><span>·</span>
+    <a href="https://www.skills.sh/pelayomendez/in-my-own-words/in-my-own-words">skills.sh</a><span>·</span>
     <a href="https://pelayomendez.substack.com">Built by Pelayo Méndez</a>
   </footer>
 </div></section>

@@ -29,8 +29,17 @@ for src in "$@"; do
     continue
   fi
 
+  # Web pages and feeds only. Anything else that isn't an existing file
+  # (file://, ftp://, a typo'd path) is refused rather than handed to curl,
+  # which would read local files or speak other protocols.
+  if [[ ! "$src" =~ ^https?:// ]]; then
+    echo "  ! skipped: not a local file or an http(s) URL: $src"
+    continue
+  fi
+
   echo "fetch: $src"
-  if ! body="$(curl -fsSL --max-time 30 "$src")"; then
+  if ! body="$(curl -fsSL --proto '=http,https' --proto-redir '=http,https' \
+                 --max-time 30 --max-filesize 5000000 "$src")"; then
     echo "  ! could not fetch"
     continue
   fi
