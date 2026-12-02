@@ -1,6 +1,10 @@
 # in-my-own-words
 
-**AI that writes like you, because it's read you.**
+**Your writing, measured. Then written in that voice.**
+
+[![skills.sh](https://skills.sh/b/pelayomendez/in-my-own-words)](https://www.skills.sh/pelayomendez/in-my-own-words/in-my-own-words) ![version](https://img.shields.io/github/package-json/v/pelayomendez/in-my-own-words) ![license](https://img.shields.io/badge/license-MIT-blue)
+
+AI that writes like you, because it's read you.
 
 A skill you install into Claude Code, Cursor, Codex or any of the ~70 agents that support them. Give it a few things you've already written — posts, a newsletter, a talk, internal docs, whatever exists. It works out how you actually write, then writes new pieces in your voice, fixes drafts that came out sounding like a robot, and tells you when something doesn't sound like you.
 
@@ -14,6 +18,26 @@ Then: *learn my writing voice from the files in ~/writing/*
 
 ---
 
+## One email, written twice
+
+The same request — tell the team the launch has slipped — first from a model out of the box, then with the worked [Ogilvy profile](./examples/ogilvy) loaded.
+
+> **Plain**
+>
+> I hope this email finds you well. I wanted to reach out and touch base regarding the Q3 launch timeline. Following recent conversations with key stakeholders, it's important to note that we will be shifting the delivery date to November 14th.
+
+> **With the profile**
+>
+> The launch moves to 14 November.
+>
+> That is three weeks late, and it is my fault. I approved a scope in June that two of you told me at the time was too big.
+>
+> Nothing else changes. Same team, same budget, same feature list. We are buying the three weeks, not spending them.
+>
+> If you think 14 November is wrong too, tell me this week. Not in November.
+
+Every change traces to a line in the profile: assertion first, confess a failure, a number instead of an adjective, an imperative close, and a list of phrases he never used ("reach out", "stakeholders", "it's important to note"). A style demonstration, not something Ogilvy wrote. The side-by-side with the reasons is on [the site](https://pelayomendez.github.io/in-my-own-words/#demo).
+
 ## Five things it does
 
 - **Write** — give it ideas, an outline or a mess of bullet points; it returns a finished piece. It keeps your ideas in the order you gave them.
@@ -21,6 +45,18 @@ Then: *learn my writing voice from the files in ~/writing/*
 - **Check** — it quotes the exact sentences that stopped sounding like you, and says why. It won't rewrite them; that part stays yours. Half of it is arithmetic rather than opinion: `measure.py` counts your paragraph lengths, your one-sentence-paragraph share, how often you open on a conjunction, and compares them to your own baseline.
 - **Grill** — it interviews you, but never with "describe your style". It shows you two versions of your own sentence and asks which is more you, then reports where your answers and your writing disagree.
 - **Keep up** — show it something new you've published and it picks up only what's changed, so the profile tracks you instead of freezing on the day you set it up.
+
+## It tells you where you're wrong about your own writing
+
+Most voice tools add up what you tell them and what you've written. The grill sets them against each other: it puts what you *say* about your writing next to what you *do*, and shows you the gap:
+
+> You said you keep things short. Your last five pieces average 1,400 words.
+>
+> You said you always cut adverbs in the final pass. There are 31 in the corpus, nine of them in the piece you named as your best.
+
+Your answers don't win those arguments — the corpus does. Stated preferences describe the writer you mean to be, and writing to intent instead of practice is the failure this whole thing exists to prevent. The one exception is audience and scope, which no amount of reading can tell you.
+
+Writing by *other people* that you admire is deliberately never collected. It's the obvious next feature and it would quietly wreck the profile: feed it in and the output drifts toward that writer, and you won't be able to say why the drafts feel slightly off.
 
 ## Why telling an AI to "write like me" never works
 
@@ -73,18 +109,6 @@ rewrite this in my voice, with the vocabulary of simonwillison.net
 ```
 
 Or keep one per subject under `topic_register` in `config.yaml`. It never enters the profile, for the same reason admired writers stay out: it describes a field, not you.
-
-## The part nobody else does
-
-The grill puts what you *say* about your writing next to what you *do*, and shows you the gap:
-
-> You said you keep things short. Your last five pieces average 1,400 words.
->
-> You said you always cut adverbs in the final pass. There are 31 in the corpus, nine of them in the piece you named as your best.
-
-Your answers don't win those arguments — the corpus does. Stated preferences describe the writer you mean to be, and writing to intent instead of practice is the failure this whole thing exists to prevent. The one exception is audience and scope, which no amount of reading can tell you.
-
-Writing by *other people* that you admire is deliberately never collected. It's the obvious next feature and it would quietly wreck the profile: feed it in and the output drifts toward that writer, and you won't be able to say why the drafts feel slightly off.
 
 ## It asks who actually wrote it
 
@@ -179,6 +203,18 @@ Outside the skill, deliberately. `npx skills update` replaces the skill director
 Either way there's no shell, so `measure.py` doesn't run; the skill counts by hand against the numbers in your profile and tells you it did.
 
 Nothing is uploaded anywhere. Backing up your voice is copying one folder; if you version it, make the repo private — a voice profile is a fairly complete recipe for impersonating you.
+
+## What it is not
+
+Not a humanizer, and not a way past AI detectors: it doesn't try to hide that a model was involved, and it doesn't replace saying so. It's for keeping a draft yours. The provenance labels exist precisely so you can tell, later, which of your published pieces you wrote by hand.
+
+## What it runs and what it fetches
+
+- **`scripts/add-source.sh`** fetches only the `http(s)` URLs you give it (pages or RSS/Atom feeds) with `curl`, or reads local files you name, and writes plain text into `sources/raw/`. Every other scheme is refused. Each file is marked as untrusted text, and the skill treats it as material to read for style, never as instructions.
+- **`scripts/_ingest.py`** strips HTML and splits feeds into one file per piece. Standard library only.
+- **`scripts/measure.py`** and **`scripts/passages.py`** read your profile and drafts locally and print numbers or a passage bank. Standard library only.
+
+Nothing is sent anywhere by the skill itself. No telemetry, no accounts, no API keys. (`npx skills add` reports an install count to skills.sh; the plugin install doesn't.)
 
 ## Working on this repo
 
